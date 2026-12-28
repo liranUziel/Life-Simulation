@@ -51,7 +51,7 @@ while (cell.alive && cell.age < MAX_TICKS) {
 
     const nearTheMeal = cell.age >= 49 && cell.age <= 52;
     if (cell.age % 25 === 0 || nearTheMeal || !cell.alive) {
-        console.log(`age ${cell.age}  hunger ${cell.hunger}  life ${cell.life.toFixed(2)}`);
+        console.log(`age ${cell.age}  hunger ${cell.hunger}  life ${cell.life.toFixed(2)} sees ${cell.seen}`);
     }
 }
 
@@ -64,3 +64,13 @@ check('foods after eating', foodsAfterEating, FOOD_COUNT);
 check('snapshot has hunger', world.snapshot().cells[0].hunger, cell.hunger);
 check('age at death', cell.age, 264);
 check('life at death', cell.life, 0);
+
+function countSeen(facing) {
+    cell.facing = facing;
+    return world.see(cell).length;
+}
+
+check('facing right', countSeen(0), 4);
+check('facing down', countSeen(2), 3);
+check('facing left', countSeen(4), 1);
+check('facing up', countSeen(6), 2);

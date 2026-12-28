@@ -1,4 +1,5 @@
 import { HUNGER_COSTS } from './Hunger.js';
+import { Vision } from './VIstion.js';
 
 export class Cell {
     world = null;
@@ -9,6 +10,8 @@ export class Cell {
         this.age = 0;
         this.alive = true;
         this.hunger = 0;
+        this.facing = 0;
+        this.vision = new Vision(4, 90);
     }
 
     tick(){
@@ -23,10 +26,13 @@ export class Cell {
             return;
         }
         if (this.world ){
-            const seen = this.world.whatIsAt(this.x, this.y);
-            if (seen.includes('food')){
+            const atLocation = this.world.whatIsAt(this.x, this.y);
+            if (atLocation.includes('food')){
                 this.consume();
             }
+            this.seen = this.world.see(this);
+
+            
         }
 
     }

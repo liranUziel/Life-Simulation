@@ -90,4 +90,21 @@ export class World {
             cell.tick();
         }
     }
+
+    see(viewer){
+        const seen = [];
+        for (const food of this.foods) {
+            if (viewer.vision.contains(viewer.x, viewer.y, viewer.facing, food.x, food.y)) {
+                seen.push({ type: 'food', distance: Math.hypot(food.x - viewer.x, food.y - viewer.y) });
+            }
+        }
+        for (const other of this.cells) {
+            if (other === viewer) continue;
+            if (viewer.vision.contains(viewer.x, viewer.y, viewer.facing, other.x, other.y)) {
+                seen.push({ type: 'cell', distance: Math.hypot(other.x - viewer.x, other.y - viewer.y) });
+            }
+        }
+        seen.sort((a, b) => a.distance - b.distance);
+        return seen.map(thing => thing.type);
+    }
 }
