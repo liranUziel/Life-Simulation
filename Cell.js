@@ -1,6 +1,7 @@
 import { HUNGER_COSTS } from './Hunger.js';
 
 export class Cell {
+    world = null;
     constructor(x, y) {
         this.x = x;
         this.y = y;
@@ -9,6 +10,7 @@ export class Cell {
         this.alive = true;
         this.hunger = 0;
     }
+
     tick(){
         if (!this.alive) return;
         this.age++;
@@ -18,6 +20,22 @@ export class Cell {
         if (this.life <= 0 ){
             this.life = 0;
             this.alive = false;
+            return;
+        }
+        if (this.world ){
+            const seen = this.world.whatIsAt(this.x, this.y);
+            if (seen.includes('food')){
+                this.consume();
+            }
+        }
+
+    }
+
+    consume(){
+        if (!this.world) return;
+            const food = this.world.consumeFoodAt(this.x, this.y);
+        if (food){
+            this.hunger = Math.max(this.hunger - 30, 0);
         }
     }
 }

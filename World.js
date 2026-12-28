@@ -1,16 +1,23 @@
 //TO DO : make the world width and height private
+import { Random } from './lib/Math.js';
 
 export class World {
     
-    constructor(width=10, height=10,cells=[],foods=[]) {
+    constructor(width=10, height=10,seed=0,cells=[],foods=[]) {
 
         this.width = width
         this.height = height
         this.cells = cells
         this.foods = foods
+        this.random = new Random(seed);
     }
-
+    spawnFood() {
+        const x = Math.floor(this.random.next() * this.width);
+        const y = Math.floor(this.random.next() * this.height);
+        this.foods.push({x, y});
+    }
     addCell(cell) {
+        cell.world = this;
         this.cells.push(cell);
     }
 
@@ -23,9 +30,13 @@ export class World {
                 y: cell.y,
                 life: cell.life,
                 age: cell.age,
-                alive: cell.alive
+                alive: cell.alive,
+                hunger: cell.hunger
             })),
-            foods: this.foods
+            foods: this.foods.map(food => ({
+                x: food.x,
+                y: food.y
+            }))
         }
     }
     toText(){
@@ -39,6 +50,8 @@ export class World {
                         }else{
                             text += 'X';
                         }
+                    }else if (this.foods.some(food => food.x === x && food.y === y)){
+                        text += 'F';
                     }else{
                         text += '.';
                     }
@@ -48,6 +61,30 @@ export class World {
         }
         return text;
     }
+    whatIsAt(x, y){
+        const seenObject = []
+        for (let cell of this.cells){
+            if(cell.x === x && cell.y === y){
+                seenObject.push('cell');
+            }
+        }
+        for (let food of this.foods){
+            if(food.x === x && food.y === y){
+                seenObject.push('food');
+            }
+        }
+        return seenObject;
+    }
+
+    consumeFoodAt(x, y){
+        for (let i = 0; i < this.foods.length; i++){
+            const food = this.foods[i];
+            if (food.x === x && food.y === y){
+                return this.foods.splice(i, 1)[0];
+            }
+        }
+    }
+
     tick(){
         for (let cell of this.cells){
             cell.tick();
