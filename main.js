@@ -12,5 +12,5 @@ console.log(world.toText());
 while(cellA.alive){
     world.tick();
     console.log(world.toText());
+    console.log(`Cell A age: ${cellA.age} and life: ${cellA.life}`);
 }
-console.log(`Cell A age: ${cellA.age} and life: ${cellA.life}`);
