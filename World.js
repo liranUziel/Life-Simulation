@@ -9,11 +9,22 @@ export class World {
         this.cells = cells
         this.foods = foods
     }
+
+    addCell(cell) {
+        this.cells.push(cell);
+    }
+
     snapshot() {
         return {
             width: this.width,
             height: this.height,
-            cells: this.cells,
+            cells: this.cells.map(cell => ({
+                x: cell.x,
+                y: cell.y,
+                life: cell.life,
+                age: cell.age,
+                alive: cell.alive
+            })),
             foods: this.foods
         }
     }
@@ -21,10 +32,25 @@ export class World {
         let text = '';
         for (let y = 0; y < this.height; y++){
             for (let x = 0; x < this.width;x++){
-                text += '.'
+                for (let cell of this.cells){
+                    if(cell.x === x && cell.y === y){
+                        if(cell.alive){
+                            text += 'C';
+                        }else{
+                            text += 'X';
+                        }
+                    }else{
+                        text += '.';
+                    }
+                }
             }
             text += '\n';
         }
         return text;
+    }
+    tick(){
+        for (let cell of this.cells){
+            cell.tick();
+        }
     }
 }
