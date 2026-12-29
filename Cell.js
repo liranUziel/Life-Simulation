@@ -15,7 +15,7 @@ const DIRECTIONS = [
 
 export class Cell {
     world = null;
-    constructor(x, y, habit = 'IDLE') {
+    constructor(x, y, habit = 'IDLE',brain = null) {
         this.x = x;
         this.y = y;
         this.life = 1000;
@@ -24,12 +24,17 @@ export class Cell {
         this.hunger = 0;
         this.facing = 0;
         this.vision = new Vision(4, 90);
-        this.habit = habit;
         this.seen = [];
+        this.habit = habit;
+        this.brain = brain;
     }
 
-    tick(action = this.habit){
+    tick(){
         if (!this.alive) return;
+
+        const input = this.seen[0] ?? 'nothing';
+        const action = this.brain ? this.brain.decide(input) : this.habit;
+
         if (action === 'TURN_LEFT') this.facing = (this.facing + 7) % 8;
         if (action === 'TURN_RIGHT') this.facing = (this.facing + 1) % 8;
         if (action === 'WALK') this.stepForward();
@@ -64,12 +69,12 @@ export class Cell {
         }
     }
     stepForward() {
-    const [dx, dy] = DIRECTIONS[this.facing];
-    const nextX = this.x + dx;
-    const nextY = this.y + dy;
-    if (this.world && this.world.isInside(nextX, nextY)) {
-        this.x = nextX;
-        this.y = nextY;
+        const [dx, dy] = DIRECTIONS[this.facing];
+        const nextX = this.x + dx;
+        const nextY = this.y + dy;
+        if (this.world && this.world.isInside(nextX, nextY)) {
+            this.x = nextX;
+            this.y = nextY;
+        }
     }
-}
 }
