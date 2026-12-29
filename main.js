@@ -8,7 +8,7 @@ const WIDTH = 40;
 const HEIGHT = 20;
 const FOOD_COUNT = 40;
 const PRINT_EVERY = 10;
-const MAX_TICKS = 2000; // safety stop
+const MAX_TICKS = 2000;
 
 const world = new World(WIDTH, HEIGHT, SEED);
 for (let i = 0; i < FOOD_COUNT; i++) {
