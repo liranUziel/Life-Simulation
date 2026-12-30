@@ -1,4 +1,4 @@
-import { angleBetween } from './Lib/Math.js';
+import { angleBetween } from './lib/Math.js';
 
 export class Vision {
     constructor(range, fov){
